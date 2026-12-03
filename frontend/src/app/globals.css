@@ -1,0 +1,116 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background-color: #000000;
+    color: #ffffff;
+  }
+
+  body {
+    background-color: #000000;
+    color: #ffffff;
+    @apply antialiased selection:bg-white selection:text-black;
+  }
+
+  /* R-39: Interaction affordances set once in base layer */
+  a[href],
+  button:not(:disabled),
+  select:not(:disabled),
+  summary,
+  label[for],
+  [role="button"]:not([aria-disabled="true"]),
+  [role="tab"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  select:disabled,
+  input:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
+  /* R-32: High-contrast visible focus indicator */
+  :focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 2px;
+  }
+}
+
+/* Identity motif: Monochrome ticket perforation notch matching #000000 canvas */
+.ticket-stub-divider {
+  position: relative;
+  border-top: 1px dashed rgba(255, 255, 255, 0.15);
+}
+
+.ticket-stub-divider::before,
+.ticket-stub-divider::after {
+  content: "";
+  position: absolute;
+  top: -8px;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background-color: #000000;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.ticket-stub-divider::before {
+  left: -9px;
+}
+
+.ticket-stub-divider::after {
+  right: -9px;
+}
+
+/* Subtle entrance + scanner line guarded by prefers-reduced-motion */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes stageReveal {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-stage-reveal {
+    animation: stageReveal 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes shimmerDark {
+    0% {
+      background-position: -200% 0;
+    }
+    100% {
+      background-position: 200% 0;
+    }
+  }
+
+  .shimmer-dark {
+    background: linear-gradient(
+      90deg,
+      #0a0a0a 25%,
+      #161616 50%,
+      #0a0a0a 75%
+    );
+    background-size: 200% 100%;
+    animation: shimmerDark 1.6s ease-in-out infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
